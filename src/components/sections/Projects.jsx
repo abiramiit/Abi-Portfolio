@@ -20,13 +20,8 @@ const projects = [
     color: 'from-green-500/20 to-emerald-500/20',
     border: 'border-green-500/20',
     accent: 'text-green-400',
-<<<<<<< HEAD
     github: null,
     demo: null,
-=======
-    github: '#',
-    demo: '#',
->>>>>>> c68d52e9ec929045d7356ef8cd099601727b9567
   },
   {
     title: 'Quiz Application',
@@ -42,13 +37,8 @@ const projects = [
     color: 'from-blue-500/20 to-cyan-500/20',
     border: 'border-blue-500/20',
     accent: 'text-blue-400',
-<<<<<<< HEAD
     github: null,
     demo: null,
-=======
-    github: '#',
-    demo: '#',
->>>>>>> c68d52e9ec929045d7356ef8cd099601727b9567
   },
   {
     title: 'Event Reminder System',
@@ -64,7 +54,6 @@ const projects = [
     color: 'from-violet-500/20 to-purple-500/20',
     border: 'border-violet-500/20',
     accent: 'text-violet-400',
-<<<<<<< HEAD
     github: null,
     demo: null,
   },
@@ -157,19 +146,11 @@ const projects = [
     accent: 'text-amber-400',
     github: null,
     demo: 'https://devtrails-app-final.vercel.app/',
-=======
-    github: '#',
-    demo: '#',
->>>>>>> c68d52e9ec929045d7356ef8cd099601727b9567
   },
 ]
 
 export default function Projects() {
-<<<<<<< HEAD
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.05 })
-=======
-  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 })
->>>>>>> c68d52e9ec929045d7356ef8cd099601727b9567
 
   return (
     <SectionWrapper id="projects" className="bg-surface-800/30">
@@ -180,43 +161,24 @@ export default function Projects() {
             key={i}
             initial={{ opacity: 0, y: 40 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
-<<<<<<< HEAD
             transition={{ duration: 0.6, delay: i * 0.08 }}
-=======
-            transition={{ duration: 0.6, delay: i * 0.12 }}
->>>>>>> c68d52e9ec929045d7356ef8cd099601727b9567
             className={`glass rounded-2xl overflow-hidden border ${p.border} group hover:shadow-glow transition-all duration-300 flex flex-col`}
           >
             {/* Header */}
             <div className={`p-6 pb-4 bg-gradient-to-br ${p.color}`}>
               <div className="flex items-start justify-between mb-3">
                 <span className="text-4xl">{p.emoji}</span>
-                <div className="flex gap-2">
-<<<<<<< HEAD
-                  {p.github && (
-                    <a
-                      href={p.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition-all"
-                      title="View on GitHub"
-                    >
-                      <FiGithub size={16} />
-                    </a>
-                  )}
-=======
-                  <a href={p.github} target="_blank" rel="noopener noreferrer"
+                {p.github && (
+                  <a
+                    href={p.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition-all"
-                    title="View on GitHub">
+                    title="View on GitHub"
+                  >
                     <FiGithub size={16} />
                   </a>
-                  <a href={p.demo} target="_blank" rel="noopener noreferrer"
-                    className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition-all"
-                    title="Live Demo">
-                    <FiExternalLink size={16} />
-                  </a>
->>>>>>> c68d52e9ec929045d7356ef8cd099601727b9567
-                </div>
+                )}
               </div>
               <h3 className="text-base font-bold text-gray-100 leading-tight">{p.title}</h3>
               <p className={`text-xs font-medium mt-0.5 ${p.accent}`}>{p.subtitle}</p>
@@ -226,7 +188,6 @@ export default function Projects() {
             <div className="p-6 pt-4 flex-1 flex flex-col gap-4">
               <p className="text-gray-400 text-sm leading-relaxed">{p.description}</p>
 
-              {/* Features */}
               <ul className="space-y-1.5">
                 {p.features.map((f, j) => (
                   <li key={j} className="flex items-start gap-2 text-xs text-gray-400">
@@ -236,19 +197,12 @@ export default function Projects() {
                 ))}
               </ul>
 
-              {/* Tech stack */}
-<<<<<<< HEAD
               <div className="flex flex-wrap gap-1.5 pt-1">
-=======
-              <div className="flex flex-wrap gap-1.5 mt-auto pt-2">
->>>>>>> c68d52e9ec929045d7356ef8cd099601727b9567
                 {p.tech.map(t => (
                   <span key={t} className="tag text-xs">{t}</span>
                 ))}
               </div>
-<<<<<<< HEAD
 
-              {/* View Project Button */}
               <div className="mt-auto pt-2">
                 {p.demo ? (
                   <a
@@ -268,8 +222,6 @@ export default function Projects() {
                   </button>
                 )}
               </div>
-=======
->>>>>>> c68d52e9ec929045d7356ef8cd099601727b9567
             </div>
           </motion.div>
         ))}
