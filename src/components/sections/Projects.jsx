@@ -20,8 +20,8 @@ const projects = [
     color: 'from-green-500/20 to-emerald-500/20',
     border: 'border-green-500/20',
     accent: 'text-green-400',
-    github: '#',
-    demo: '#',
+    github: null,
+    demo: null,
   },
   {
     title: 'Quiz Application',
@@ -37,8 +37,8 @@ const projects = [
     color: 'from-blue-500/20 to-cyan-500/20',
     border: 'border-blue-500/20',
     accent: 'text-blue-400',
-    github: '#',
-    demo: '#',
+    github: null,
+    demo: null,
   },
   {
     title: 'Event Reminder System',
@@ -54,13 +54,103 @@ const projects = [
     color: 'from-violet-500/20 to-purple-500/20',
     border: 'border-violet-500/20',
     accent: 'text-violet-400',
-    github: '#',
-    demo: '#',
+    github: null,
+    demo: null,
+  },
+  {
+    title: 'TestGenie',
+    subtitle: 'AI Developer Tool',
+    description: 'An AI-powered test case generation platform that automatically creates unit and functional test cases in real time as developers write code, improving software quality and reducing testing effort.',
+    tech: ['React', 'TypeScript', 'AI Integration', 'Node.js'],
+    features: [
+      'Real-time test case generation',
+      'Unit & functional test support',
+      'Continuous code analysis',
+      'Reduces testing effort',
+    ],
+    emoji: '🤖',
+    color: 'from-yellow-500/20 to-orange-500/20',
+    border: 'border-yellow-500/20',
+    accent: 'text-yellow-400',
+    github: null,
+    demo: null,
+  },
+  {
+    title: 'Civic Complaint Management',
+    subtitle: 'Smart Governance / CivicTech',
+    description: 'A smart civic platform that lets citizens report public issues by uploading photos. Complaints appear on an admin dashboard with location details for quick prioritization and resolution.',
+    tech: ['React', 'TypeScript', 'Node.js', 'Dashboard', 'Image Upload'],
+    features: [
+      'Photo-based complaint reporting',
+      'Admin dashboard with location',
+      'Complaint prioritization',
+      'Improved public transparency',
+    ],
+    emoji: '🏛️',
+    color: 'from-teal-500/20 to-cyan-500/20',
+    border: 'border-teal-500/20',
+    accent: 'text-teal-400',
+    github: null,
+    demo: null,
+  },
+  {
+    title: 'BridgeBot',
+    subtitle: 'AI Communication Platform',
+    description: 'A multilingual broadcast platform where a supervisor creates a room and participants join with a code, receiving messages translated into their preferred language in real time.',
+    tech: ['React', 'TypeScript', 'Supabase Realtime', 'AI Translation', 'Text-to-Speech'],
+    features: [
+      'Supervisor broadcast room',
+      'Unique room code system',
+      'Real-time AI translation',
+      'Multiple language support',
+    ],
+    emoji: '🌐',
+    color: 'from-brand-500/20 to-indigo-500/20',
+    border: 'border-brand-500/20',
+    accent: 'text-brand-400',
+    github: null,
+    demo: 'https://bridge-bot-blue.vercel.app/',
+  },
+  {
+    title: 'RoomieConnect',
+    subtitle: 'Social Platform',
+    description: 'Helps users find compatible roommates by comparing daily routines, lifestyle preferences, habits, and other factors, with smart matching and in-app communication.',
+    tech: ['React', 'TypeScript', 'Firebase', 'Supabase', 'Tailwind CSS'],
+    features: [
+      'Smart matching algorithm',
+      'Compatibility score',
+      'Lifestyle comparison',
+      'In-app chat system',
+    ],
+    emoji: '🏠',
+    color: 'from-pink-500/20 to-rose-500/20',
+    border: 'border-pink-500/20',
+    accent: 'text-pink-400',
+    github: null,
+    demo: 'https://roomieconnect-v2.vercel.app/',
+  },
+  {
+    title: 'DevTrails ShieldGig',
+    subtitle: 'InsurTech',
+    description: 'An insurance platform for gig and delivery workers offering affordable plans based on monthly investment and delivery performance, providing financial protection during unstable income periods.',
+    tech: ['React', 'TypeScript', 'Node.js', 'Dashboard'],
+    features: [
+      'Insurance plan calculator',
+      'Income protection coverage',
+      'Gig worker dashboard',
+      'Claim management system',
+    ],
+    emoji: '🛡️',
+    color: 'from-amber-500/20 to-yellow-500/20',
+    border: 'border-amber-500/20',
+    accent: 'text-amber-400',
+    github: null,
+    demo: 'https://devtrails-app-final.vercel.app/',
   },
 ]
 
 export default function Projects() {
-  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 })
+  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.05 })
 
   return (
     <SectionWrapper id="projects" className="bg-surface-800/30">
@@ -71,7 +161,7 @@ export default function Projects() {
             key={i}
             initial={{ opacity: 0, y: 40 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: i * 0.12 }}
+            transition={{ duration: 0.6, delay: i * 0.08 }}
             className={`glass rounded-2xl overflow-hidden border ${p.border} group hover:shadow-glow transition-all duration-300 flex flex-col`}
           >
             {/* Header */}
@@ -79,16 +169,17 @@ export default function Projects() {
               <div className="flex items-start justify-between mb-3">
                 <span className="text-4xl">{p.emoji}</span>
                 <div className="flex gap-2">
-                  <a href={p.github} target="_blank" rel="noopener noreferrer"
-                    className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition-all"
-                    title="View on GitHub">
-                    <FiGithub size={16} />
-                  </a>
-                  <a href={p.demo} target="_blank" rel="noopener noreferrer"
-                    className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition-all"
-                    title="Live Demo">
-                    <FiExternalLink size={16} />
-                  </a>
+                  {p.github && (
+                    <a
+                      href={p.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition-all"
+                      title="View on GitHub"
+                    >
+                      <FiGithub size={16} />
+                    </a>
+                  )}
                 </div>
               </div>
               <h3 className="text-base font-bold text-gray-100 leading-tight">{p.title}</h3>
@@ -110,10 +201,31 @@ export default function Projects() {
               </ul>
 
               {/* Tech stack */}
-              <div className="flex flex-wrap gap-1.5 mt-auto pt-2">
+              <div className="flex flex-wrap gap-1.5 pt-1">
                 {p.tech.map(t => (
                   <span key={t} className="tag text-xs">{t}</span>
                 ))}
+              </div>
+
+              {/* View Project Button */}
+              <div className="mt-auto pt-2">
+                {p.demo ? (
+                  <a
+                    href={p.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center gap-2 w-full justify-center px-4 py-2.5 rounded-xl text-xs font-semibold border bg-gradient-to-br ${p.color} ${p.border} ${p.accent} hover:scale-[1.02] hover:shadow-card transition-all duration-300`}
+                  >
+                    <FiExternalLink size={13} /> View Project
+                  </a>
+                ) : (
+                  <button
+                    disabled
+                    className="inline-flex items-center gap-2 w-full justify-center px-4 py-2.5 rounded-xl text-xs font-semibold border border-white/10 text-gray-600 bg-white/5 cursor-not-allowed"
+                  >
+                    Coming Soon
+                  </button>
+                )}
               </div>
             </div>
           </motion.div>
