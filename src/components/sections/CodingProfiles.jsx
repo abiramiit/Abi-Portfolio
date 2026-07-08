@@ -14,7 +14,11 @@ const profiles = [
     link: 'https://leetcode.com',
     stats: [
       { label: 'Rating', value: 1432, suffix: '' },
+<<<<<<< HEAD
       { label: 'Solved', value: 245, suffix: '+' },
+=======
+      { label: 'Solved', value: 192, suffix: '+' },
+>>>>>>> c68d52e9ec929045d7356ef8cd099601727b9567
     ],
   },
   {
