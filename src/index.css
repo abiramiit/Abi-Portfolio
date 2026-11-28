@@ -174,3 +174,43 @@ html.light .tag {
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
+
+
+/* Print Stylesheet for ATS Resume Generation */
+@media print {
+  @page {
+    margin: 12mm 14mm;
+    size: A4 portrait;
+  }
+
+  body, html {
+    background-color: #ffffff !important;
+    color: #111827 !important;
+    font-size: 10pt !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide screen-only interactive elements */
+  nav, header, footer, canvas, #scroll-progress,
+  #hero, #about, #experience, #education, #achievements, #coding, #certifications, #contact, #skills, #projects,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  /* Make modal content stand alone as clean paper */
+  .fixed {
+    position: static !important;
+  }
+  
+  .overflow-y-auto {
+    overflow: visible !important;
+  }
+
+  a {
+    text-decoration: none !important;
+    color: inherit !important;
+  }
+}

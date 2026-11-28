@@ -2,13 +2,13 @@ import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import SectionWrapper from '../ui/SectionWrapper'
 import SectionHeader from '../ui/SectionHeader'
-import { FiCode, FiCpu, FiDatabase, FiGlobe } from 'react-icons/fi'
+import { FiCode, FiCpu, FiDatabase, FiRadio, FiShield } from 'react-icons/fi'
 
 const highlights = [
-  { icon: <FiCode size={20} />, label: 'Full Stack', desc: 'MERN & Spring Boot' },
-  { icon: <FiCpu size={20} />, label: 'Problem Solver', desc: '192+ LeetCode problems' },
-  { icon: <FiDatabase size={20} />, label: 'Backend', desc: 'REST APIs & Databases' },
-  { icon: <FiGlobe size={20} />, label: 'Open Source', desc: 'Git & GitHub' },
+  { icon: <FiRadio size={20} />, label: 'Applied ML & Systems', desc: 'Wav2Vec2, ONNX & WebSockets' },
+  { icon: <FiCpu size={20} />, label: 'High-Volume Solver', desc: '1,193+ SkillRack & 267+ LC' },
+  { icon: <FiCode size={20} />, label: 'Full Stack MERN', desc: 'React, Node.js, Express, Mongo' },
+  { icon: <FiShield size={20} />, label: 'Cyber Security', desc: 'Threat Analysis & Mitigation' },
 ]
 
 export default function About() {
@@ -16,7 +16,7 @@ export default function About() {
 
   return (
     <SectionWrapper id="about">
-      <SectionHeader title="About Me" subtitle="A passionate engineer solving real-world problems." />
+      <SectionHeader title="About Me" subtitle="A passionate engineer building real-time systems, applied ML pipelines, and full-stack solutions." />
       <div ref={ref} className="grid lg:grid-cols-5 gap-10 items-center">
         {/* Text */}
         <motion.div
@@ -26,16 +26,16 @@ export default function About() {
           className="lg:col-span-3 space-y-5"
         >
           <p className="text-gray-300 text-base leading-relaxed">
-            I'm <span className="text-brand-400 font-semibold">Abirami S</span>, a B.Tech Information Technology student at Sri Eshwar College of Engineering, deeply passionate about engineering products that create real impact. I specialize in the <span className="text-brand-400 font-semibold">MERN Stack</span> and Java-based backend development.
+            I'm <span className="text-brand-400 font-semibold">Abirami S</span>, a B.Tech Information Technology student at Sri Eshwar College of Engineering (<span className="text-emerald-400 font-semibold font-mono">CGPA: 8.605 / 10.0</span>). I specialize in <span className="text-brand-400 font-semibold">Full Stack MERN development</span>, <span className="text-brand-400 font-semibold">Applied Machine Learning</span>, and <span className="text-brand-400 font-semibold">Distributed Real-Time Systems</span>.
           </p>
           <p className="text-gray-400 text-base leading-relaxed">
-            My journey in software engineering is driven by curiosity — whether it's architecting scalable REST APIs, designing intuitive frontend experiences, or diving deep into algorithms and data structures. I thrive at the intersection of creative thinking and technical rigor.
+            My engineering work ranges from constructing real-time AI scam-call defense systems with Wav2Vec2 and ONNX edge quantization, to developing low-latency multiplayer game servers using WebSockets, client-side prediction, and Redis pub/sub. I also design hardware-integrated environmental telemetry systems on ESP32.
           </p>
           <p className="text-gray-400 text-base leading-relaxed">
-            I'm particularly excited about <span className="text-violet-400 font-medium">AI integration</span>, <span className="text-violet-400 font-medium">scalable system design</span>, and building solutions that directly address societal challenges — like reducing food waste and improving accessibility to education.
+            I am a high-volume algorithmic problem solver with <span className="text-cyan-400 font-semibold font-mono">1,193+ problems solved</span> on SkillRack and <span className="text-yellow-400 font-semibold font-mono">267+ problems solved</span> on LeetCode. Selected for the Dell FutureMinds AI Hackathon 2026 Prototype Session and top 100 finalist in the AI for Social Impact Challenge.
           </p>
           <div className="flex flex-wrap gap-2 pt-2">
-            {['MERN Stack', 'Spring Boot', 'Java', 'DSA', 'REST APIs', 'MySQL', 'MongoDB'].map(tag => (
+            {['JavaScript', 'TypeScript', 'Java', 'Python', 'React.js', 'Node.js', 'Express.js', 'MongoDB', 'MySQL', 'WebSockets', 'Redis', 'Wav2Vec2', 'ONNX'].map(tag => (
               <span key={tag} className="tag">{tag}</span>
             ))}
           </div>

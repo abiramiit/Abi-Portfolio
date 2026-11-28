@@ -2,26 +2,26 @@ import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import SectionWrapper from '../ui/SectionWrapper'
 import SectionHeader from '../ui/SectionHeader'
-import { FiBookOpen } from 'react-icons/fi'
+import { FiBookOpen, FiAward } from 'react-icons/fi'
 
 const timeline = [
   {
     institution: 'Sri Eshwar College of Engineering',
-    degree: 'B.Tech – Information Technology',
-    score: 'CGPA: 8.3',
+    degree: 'B.Tech in Information Technology',
+    score: 'CGPA: 8.605 / 10.0',
     period: '2024 – 2028',
     current: true,
   },
   {
-    institution: 'GHSS Doddampalayam',
-    degree: 'HSC (Class XII)',
+    institution: 'Government Higher Secondary School',
+    degree: 'Higher Secondary Certificate (HSC - Class XII)',
     score: '92%',
-    period: '2022 – 2024',
+    period: '2023 – 2024',
     current: false,
   },
   {
-    institution: 'GHSS Doddampalayam',
-    degree: 'SSLC (Class X)',
+    institution: 'Government Higher Secondary School',
+    degree: 'Secondary School Leaving Certificate (SSLC - Class X)',
     score: '90%',
     period: '2021 – 2022',
     current: false,
@@ -31,7 +31,7 @@ const timeline = [
 function TimelineItem({ item, index, inView }) {
   return (
     <motion.div
-      initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
+      initial={{ opacity: 0, x: index % 2 === 0 ? -40 : 40 }}
       animate={inView ? { opacity: 1, x: 0 } : {}}
       transition={{ duration: 0.6, delay: index * 0.15 }}
       className={`relative flex items-start gap-6 ${index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} flex-row`}
@@ -51,7 +51,7 @@ function TimelineItem({ item, index, inView }) {
       </div>
 
       {/* Card */}
-      <div className="flex-1 pb-12">
+      <div className="flex-1 pb-10">
         <div className={`card relative overflow-hidden ${item.current ? 'border-brand-500/30' : ''}`}>
           {item.current && (
             <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-brand-500 to-violet-500" />
@@ -71,10 +71,13 @@ function TimelineItem({ item, index, inView }) {
               </span>
             </div>
           </div>
-          <div className="mt-3">
-            <span className="inline-flex items-center px-3 py-1 rounded-lg bg-green-500/10 text-green-400 border border-green-500/20 text-sm font-semibold">
-              {item.score}
+          <div className="mt-3 flex items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs sm:text-sm font-semibold font-mono">
+              <FiAward size={14} /> {item.score}
             </span>
+            {item.current && (
+              <span className="text-xs text-gray-400">Pursuing B.Tech IT</span>
+            )}
           </div>
         </div>
       </div>
@@ -87,10 +90,10 @@ export default function Education() {
 
   return (
     <SectionWrapper id="education" className="bg-surface-800/30">
-      <SectionHeader title="Education" subtitle="My academic journey and milestones." />
+      <SectionHeader title="Education" subtitle="Academic credentials and performance milestones." />
       <div ref={ref} className="max-w-2xl mx-auto">
         {timeline.map((item, i) => (
-          <TimelineItem key={i} item={item} index={i} inView={inView} />
+          <TimelineItem key={item.institution + item.period} item={item} index={i} inView={inView} />
         ))}
       </div>
     </SectionWrapper>

@@ -1,230 +1,321 @@
-import { motion } from 'framer-motion'
+import { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import SectionWrapper from '../ui/SectionWrapper'
 import SectionHeader from '../ui/SectionHeader'
-import { FiGithub, FiExternalLink } from 'react-icons/fi'
+import { FiGithub, FiExternalLink, FiSearch, FiCode, FiLayers, FiCheckCircle, FiCpu, FiRadio, FiShield } from 'react-icons/fi'
 
 const projects = [
   {
-    title: 'Waste Management System',
-    subtitle: 'Reducing Food Waste, Fighting Hunger',
-    description: 'A platform that bridges food donors with orphanages, assigning nearest delivery agents and sending partner delivery notifications to minimize food waste.',
-    tech: ['Java', 'Spring Boot', 'MySQL', 'REST APIs'],
+    id: 'voice-clone-detector',
+    title: 'Real-Time Deepfake / Voice-Clone Detector',
+    subtitle: 'Streaming Audio AI Defense Mechanism',
+    category: 'ai',
+    description: 'Detects AI-cloned and synthetic voices during live telephone calls as a scam-call defense mechanism, processing audio as a binary classification problem (real vs. synthetic) continuously on live streaming audio rather than pre-recorded files.',
+    tech: ['Wav2Vec2', 'Spectrogram CNNs', 'ONNX Runtime', 'INT8 Quantization', 'WebRTC', 'Python'],
     features: [
-      'Bridges food donors with orphanages',
-      'Partner delivery notifications',
-      'Assigns nearest delivery agents',
-      'Reduces food waste effectively',
+      'Dual feature extraction: Wav2Vec2 phonetic embeddings + spectrogram vocoder frequency artifacts',
+      'INT8 ONNX model quantization cutting inference time for resource-constrained edge hardware',
+      'Continuous WebRTC audio frame buffer running inference concurrently with live calls',
+      'Real-time binary classifier preventing synthetic voice voice-spoofing scams',
     ],
-    emoji: '♻️',
-    color: 'from-green-500/20 to-emerald-500/20',
-    border: 'border-green-500/20',
-    accent: 'text-green-400',
-    github: null,
+    architecture: 'PyTorch/ONNX inference pipeline integrated with WebRTC streaming audio channels.',
+    emoji: '🎙️',
+    color: 'from-purple-500/20 to-pink-500/20',
+    border: 'border-purple-500/30',
+    accent: 'text-purple-400',
+    github: 'https://github.com/abiramiit?tab=repositories',
     demo: null,
+    featured: true,
   },
   {
-    title: 'Quiz Application',
-    subtitle: 'Interactive Learning Platform',
-    description: 'An interactive quiz platform with predefined question banks, instant feedback, and performance tracking to enhance learning outcomes.',
-    tech: ['Java', 'HTML', 'CSS', 'MySQL'],
+    id: 'multiplayer-game-server',
+    title: 'Real-Time Multiplayer Game Server',
+    subtitle: 'Lag Compensation & State Synchronization',
+    category: 'systems',
+    description: 'A distributed high-performance game server architecture designed to keep player state strictly consistent across network latency and jitter without waiting for full server round-trips.',
+    tech: ['WebSockets', 'UDP', 'Client-Side Prediction', 'Server Reconciliation', 'Redis Pub/Sub'],
     features: [
-      'Predefined question banks',
-      'Instant feedback system',
-      'Performance tracking dashboard',
+      'Client-side speculative prediction rendering player input instantly with zero perceived latency',
+      'Server reconciliation rolling back and re-applying unconfirmed inputs smoothly without visual snap',
+      'Redis pub/sub horizontal scaling across multiple room/shard server processes',
+      'Hybrid networking: loss-tolerant UDP for position sync, WebSockets for score/critical events',
     ],
-    emoji: '🧠',
+    architecture: 'Horizontally scalable Node.js/Redis architecture with custom lag compensation algorithms.',
+    emoji: '🕹️',
     color: 'from-blue-500/20 to-cyan-500/20',
-    border: 'border-blue-500/20',
+    border: 'border-blue-500/30',
     accent: 'text-blue-400',
-    github: null,
+    github: 'https://github.com/abiramiit?tab=repositories',
     demo: null,
+    featured: true,
   },
   {
-    title: 'Event Reminder System',
-    subtitle: 'Email Notification Application',
-    description: 'An automated scheduling system that sends email reminders for upcoming events and deadlines using JavaMail API integration.',
-    tech: ['Java', 'Spring Boot', 'MySQL', 'JavaMail API'],
+    id: 'aware-system',
+    title: 'AWARE — Automated Pollution Warning & Evidence',
+    subtitle: 'IoT Hardware & Environmental Analytics',
+    category: 'civic',
+    description: 'An automated environmental monitoring and evidence system detecting abnormal pollutant spikes at industrial, dust-generating, and waste-burning hotspots by correlating live sensor data with camera evidence, GPS, and timestamps.',
+    tech: ['ESP32-CAM', 'PMS7003 Sensors', 'ADS1115 ADC', 'React', 'TypeScript', 'Node.js', 'WebSockets', 'GPS'],
     features: [
-      'Schedule event reminders',
-      'Automated email notifications',
-      'Deadline tracking & alerts',
+      'Evidence Pipeline: Sensor anomaly → Event validation → Camera image capture → Geotagging → Dashboard',
+      'Solved critical ESP32-CAM ADC2/Wi-Fi hardware conflict by integrating external ADS1115 ADC via I2C',
+      'Independent 4G/LoRa connectivity with solar/battery power, offline buffering, and weatherproof casing',
+      'Live administrative incident command center with real-time WebSocket alerts',
     ],
-    emoji: '📅',
-    color: 'from-violet-500/20 to-purple-500/20',
-    border: 'border-violet-500/20',
-    accent: 'text-violet-400',
-    github: null,
+    architecture: 'ESP32 IoT edge hardware transmitting validated sensor packets to Node.js backend and React dashboard.',
+    emoji: '🛰️',
+    color: 'from-emerald-500/20 to-teal-500/20',
+    border: 'border-emerald-500/30',
+    accent: 'text-emerald-400',
+    github: 'https://github.com/abiramiit?tab=repositories',
     demo: null,
+    featured: true,
   },
   {
-    title: 'TestGenie',
-    subtitle: 'AI Developer Tool',
-    description: 'An AI-powered test case generation platform that automatically creates unit and functional test cases in real time as developers write code, improving software quality and reducing testing effort.',
-    tech: ['React', 'TypeScript', 'AI Integration', 'Node.js'],
-    features: [
-      'Real-time test case generation',
-      'Unit & functional test support',
-      'Continuous code analysis',
-      'Reduces testing effort',
-    ],
-    emoji: '🤖',
-    color: 'from-yellow-500/20 to-orange-500/20',
-    border: 'border-yellow-500/20',
-    accent: 'text-yellow-400',
-    github: null,
-    demo: null,
-  },
-  {
-    title: 'Civic Complaint Management',
-    subtitle: 'Smart Governance / CivicTech',
-    description: 'A smart civic platform that lets citizens report public issues by uploading photos. Complaints appear on an admin dashboard with location details for quick prioritization and resolution.',
-    tech: ['React', 'TypeScript', 'Node.js', 'Dashboard', 'Image Upload'],
-    features: [
-      'Photo-based complaint reporting',
-      'Admin dashboard with location',
-      'Complaint prioritization',
-      'Improved public transparency',
-    ],
-    emoji: '🏛️',
-    color: 'from-teal-500/20 to-cyan-500/20',
-    border: 'border-teal-500/20',
-    accent: 'text-teal-400',
-    github: null,
-    demo: null,
-  },
-  {
+    id: 'bridgebot',
     title: 'BridgeBot',
-    subtitle: 'AI Communication Platform',
-    description: 'A multilingual broadcast platform where a supervisor creates a room and participants join with a code, receiving messages translated into their preferred language in real time.',
-    tech: ['React', 'TypeScript', 'Supabase Realtime', 'AI Translation', 'Text-to-Speech'],
+    subtitle: 'AI Multilingual Broadcast Platform',
+    category: 'ai',
+    description: 'A real-time multilingual communication broadcast platform where supervisors create broadcast rooms and participants join with room codes, receiving messages translated into their preferred languages in real time.',
+    tech: ['React', 'TypeScript', 'Supabase Realtime', 'AI Translation', 'Web Speech TTS'],
     features: [
-      'Supervisor broadcast room',
-      'Unique room code system',
-      'Real-time AI translation',
-      'Multiple language support',
+      'Real-time supervisor room broadcasting',
+      'Instant AI translation into multiple languages',
+      'Text-to-Speech audio playback for accessibility',
+      'Supabase Realtime WebSocket communication',
     ],
+    architecture: 'React + TypeScript SPA on Vercel with Supabase Realtime channels and neural translation APIs.',
     emoji: '🌐',
     color: 'from-brand-500/20 to-indigo-500/20',
-    border: 'border-brand-500/20',
+    border: 'border-brand-500/30',
     accent: 'text-brand-400',
-    github: null,
+    github: 'https://github.com/abiramiit?tab=repositories',
     demo: 'https://bridge-bot-blue.vercel.app/',
+    featured: true,
   },
   {
+    id: 'roomieconnect',
     title: 'RoomieConnect',
-    subtitle: 'Social Platform',
-    description: 'Helps users find compatible roommates by comparing daily routines, lifestyle preferences, habits, and other factors, with smart matching and in-app communication.',
+    subtitle: 'Smart Roommate Matching & Community',
+    category: 'fullstack',
+    description: 'An algorithmic roommate discovery platform matching college students and young professionals by analyzing lifestyle preferences, sleep habits, cleanliness, and budget with real-time in-app chat.',
     tech: ['React', 'TypeScript', 'Firebase', 'Supabase', 'Tailwind CSS'],
     features: [
-      'Smart matching algorithm',
-      'Compatibility score',
-      'Lifestyle comparison',
-      'In-app chat system',
+      'Multi-factor lifestyle compatibility algorithm',
+      'Interactive compatibility percentage score',
+      'Real-time in-app direct messaging',
+      'Secure profile verification and preference filtering',
     ],
+    architecture: 'TypeScript frontend with reactive state, Supabase auth/storage and Firebase real-time listeners.',
     emoji: '🏠',
     color: 'from-pink-500/20 to-rose-500/20',
-    border: 'border-pink-500/20',
+    border: 'border-pink-500/30',
     accent: 'text-pink-400',
-    github: null,
+    github: 'https://github.com/abiramiit?tab=repositories',
     demo: 'https://roomieconnect-v2.vercel.app/',
+    featured: true,
   },
   {
+    id: 'shieldgig',
     title: 'DevTrails ShieldGig',
-    subtitle: 'InsurTech',
-    description: 'An insurance platform for gig and delivery workers offering affordable plans based on monthly investment and delivery performance, providing financial protection during unstable income periods.',
-    tech: ['React', 'TypeScript', 'Node.js', 'Dashboard'],
+    subtitle: 'InsurTech for On-Demand Gig Workers',
+    category: 'civic',
+    description: 'A micro-insurance platform designed for delivery personnel and gig workers providing financial safety nets based on weekly delivery performance, dynamic income protection, and streamlined claims.',
+    tech: ['React', 'TypeScript', 'Node.js', 'Express', 'Tailwind CSS'],
     features: [
-      'Insurance plan calculator',
-      'Income protection coverage',
-      'Gig worker dashboard',
-      'Claim management system',
+      'Dynamic income volatility insurance calculator',
+      'Simplified digital claims filing workflow',
+      'Interactive driver earnings & risk dashboard',
+      'Instant policy generation and tier management',
     ],
+    architecture: 'Full stack architecture with dynamic policy calculations and responsive dashboard UI.',
     emoji: '🛡️',
     color: 'from-amber-500/20 to-yellow-500/20',
-    border: 'border-amber-500/20',
+    border: 'border-amber-500/30',
     accent: 'text-amber-400',
-    github: null,
+    github: 'https://github.com/abiramiit?tab=repositories',
     demo: 'https://devtrails-app-final.vercel.app/',
+    featured: true,
   },
 ]
 
+const categories = [
+  { id: 'all', label: 'All Projects' },
+  { id: 'ai', label: 'AI & Voice Defense' },
+  { id: 'systems', label: 'Systems & Networking' },
+  { id: 'civic', label: 'IoT & CivicTech' },
+  { id: 'fullstack', label: 'Full Stack & Cloud' },
+]
+
 export default function Projects() {
-  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.05 })
+  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 })
+  const [selectedCategory, setSelectedCategory] = useState('all')
+  const [searchQuery, setSearchQuery] = useState('')
+
+  const filtered = projects.filter(p => {
+    const matchesCat = selectedCategory === 'all' || p.category === selectedCategory
+    const q = searchQuery.toLowerCase()
+    const matchesSearch = 
+      p.title.toLowerCase().includes(q) ||
+      p.description.toLowerCase().includes(q) ||
+      p.tech.some(t => t.toLowerCase().includes(q))
+    return matchesCat && matchesSearch
+  })
 
   return (
-    <SectionWrapper id="projects" className="bg-surface-800/30">
-      <SectionHeader title="Projects" subtitle="Things I've built that solve real-world problems." />
-      <div ref={ref} className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {projects.map((p, i) => (
-          <motion.div
-            key={i}
-            initial={{ opacity: 0, y: 40 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: i * 0.08 }}
-            className={`glass rounded-2xl overflow-hidden border ${p.border} group hover:shadow-glow transition-all duration-300 flex flex-col`}
-          >
-            {/* Header */}
-            <div className={`p-6 pb-4 bg-gradient-to-br ${p.color}`}>
-              <div className="flex items-start justify-between mb-3">
-                <span className="text-4xl">{p.emoji}</span>
-                {p.github && (
-                  <a
-                    href={p.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition-all"
-                    title="View on GitHub"
-                  >
-                    <FiGithub size={16} />
-                  </a>
-                )}
-              </div>
-              <h3 className="text-base font-bold text-gray-100 leading-tight">{p.title}</h3>
-              <p className={`text-xs font-medium mt-0.5 ${p.accent}`}>{p.subtitle}</p>
-            </div>
+    <SectionWrapper id="projects">
+      <SectionHeader 
+        title="Featured Engineering Projects" 
+        subtitle="AI voice defense systems, distributed multiplayer engines, IoT environmental telemetry, and full-stack web platforms."
+      />
 
-            {/* Body */}
-            <div className="p-6 pt-4 flex-1 flex flex-col gap-4">
-              <p className="text-gray-400 text-sm leading-relaxed">{p.description}</p>
+      <div ref={ref} className="space-y-8">
+        {/* Filter and Search Bar */}
+        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+          {/* Category Tabs */}
+          <div className="flex items-center gap-1.5 overflow-x-auto p-1 rounded-xl bg-white/5 border border-white/10">
+            {categories.map(c => (
+              <button
+                key={c.id}
+                onClick={() => setSelectedCategory(c.id)}
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
+                  selectedCategory === c.id
+                    ? 'bg-brand-500 text-white shadow-md'
+                    : 'text-gray-400 hover:text-gray-100 hover:bg-white/5'
+                }`}
+              >
+                {c.label}
+              </button>
+            ))}
+          </div>
 
-              <ul className="space-y-1.5">
-                {p.features.map((f, j) => (
-                  <li key={j} className="flex items-start gap-2 text-xs text-gray-400">
-                    <span className={`mt-1 w-1.5 h-1.5 rounded-full flex-shrink-0 ${p.accent.replace('text-', 'bg-')}`} />
-                    {f}
-                  </li>
-                ))}
-              </ul>
+          {/* Search Input */}
+          <div className="relative min-w-[240px]">
+            <FiSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500" size={15} />
+            <input
+              type="text"
+              placeholder="Search tech (Wav2Vec2, WebSockets, Redis, ESP32)..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full bg-white/5 border border-white/10 rounded-xl pl-9 pr-4 py-2 text-xs text-gray-200 placeholder-gray-500 focus:outline-none focus:border-brand-500/50 transition-all"
+            />
+            {searchQuery && (
+              <button
+                onClick={() => setSearchQuery('')}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-500 hover:text-gray-300"
+              >
+                Clear
+              </button>
+            )}
+          </div>
+        </div>
 
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                {p.tech.map(t => (
-                  <span key={t} className="tag text-xs">{t}</span>
-                ))}
-              </div>
+        {/* Projects Grid */}
+        <div className="grid md:grid-cols-2 gap-6">
+          <AnimatePresence>
+            {filtered.map((project, i) => (
+              <motion.div
+                key={project.id}
+                layout
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.4, delay: i * 0.05 }}
+                className={`card relative overflow-hidden group flex flex-col justify-between border ${project.border} hover:border-brand-400/50 hover:shadow-2xl transition-all duration-300`}
+              >
+                {/* Top Subtle Gradient Bar */}
+                <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${project.color} opacity-80`} />
 
-              <div className="mt-auto pt-2">
-                {p.demo ? (
-                  <a
-                    href={p.demo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-2 w-full justify-center px-4 py-2.5 rounded-xl text-xs font-semibold border bg-gradient-to-br ${p.color} ${p.border} ${p.accent} hover:scale-[1.02] hover:shadow-card transition-all duration-300`}
-                  >
-                    <FiExternalLink size={13} /> View Project
-                  </a>
-                ) : (
-                  <button
-                    disabled
-                    className="inline-flex items-center gap-2 w-full justify-center px-4 py-2.5 rounded-xl text-xs font-semibold border border-white/10 text-gray-600 bg-white/5 cursor-not-allowed"
-                  >
-                    Coming Soon
-                  </button>
-                )}
-              </div>
-            </div>
-          </motion.div>
-        ))}
+                <div>
+                  {/* Header Row */}
+                  <div className="flex items-start justify-between gap-3 mb-3">
+                    <div className="flex items-center gap-3">
+                      <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${project.color} border ${project.border} flex items-center justify-center text-2xl flex-shrink-0 group-hover:scale-110 transition-transform`}>
+                        {project.emoji}
+                      </div>
+                      <div>
+                        <h3 className="text-base font-bold text-gray-100 group-hover:text-brand-300 transition-colors">
+                          {project.title}
+                        </h3>
+                        <p className={`text-xs font-medium ${project.accent}`}>
+                          {project.subtitle}
+                        </p>
+                      </div>
+                    </div>
+
+                    {project.demo && (
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex-shrink-0">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                        Live App
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Description */}
+                  <p className="text-gray-300 text-xs sm:text-[13px] leading-relaxed mb-4">
+                    {project.description}
+                  </p>
+
+                  {/* Features Bullet Points */}
+                  <ul className="space-y-1.5 mb-5">
+                    {project.features.map((f, fi) => (
+                      <li key={fi} className="flex items-start gap-2 text-xs text-gray-400">
+                        <FiCheckCircle size={12} className={`${project.accent} mt-0.5 flex-shrink-0`} />
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Footer Section: Tech Tags & Links */}
+                <div>
+                  <div className="flex flex-wrap gap-1.5 mb-4 pt-2 border-t border-white/5">
+                    {project.tech.map(t => (
+                      <span 
+                        key={t} 
+                        className="text-[11px] px-2.5 py-0.5 rounded-md bg-white/5 text-gray-300 border border-white/10 group-hover:border-white/20 transition-colors font-mono"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3 pt-2">
+                    <div className="flex items-center gap-2">
+                      {project.demo && (
+                        <a
+                          href={project.demo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-brand-500/15 hover:bg-brand-500/25 border border-brand-500/30 text-brand-300 text-xs font-semibold transition-all hover:scale-105 active:scale-95"
+                        >
+                          <FiExternalLink size={12} />
+                          <span>Live Demo</span>
+                        </a>
+                      )}
+                      {project.github && (
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 text-xs font-semibold transition-all hover:text-white"
+                        >
+                          <FiGithub size={12} />
+                          <span>Code</span>
+                        </a>
+                      )}
+                    </div>
+
+                    <span className="text-[10px] font-mono text-gray-500 uppercase">
+                      {project.category}
+                    </span>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </div>
       </div>
     </SectionWrapper>
   )
